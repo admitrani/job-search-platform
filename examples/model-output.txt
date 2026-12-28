@@ -1,0 +1,9 @@
+40 unique fictional postings | Local MiniLM
+Initial title vectors: 40 embedded; cached refresh: 40 reused
+
+Top recommendations for a fictional junior data/software candidate:
+1. Junior Data Analyst — Example A | CV: data
+2. Junior Python Developer — Example C | CV: software
+3. Junior Backend Developer — Example E | CV: software
+4. Junior Software Developer — Example P | CV: software
+5. Entry Level BI Analyst — Example D | CV: not assigned (no confident CV)
