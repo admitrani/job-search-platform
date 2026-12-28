@@ -12,7 +12,7 @@ The platform combines Python, Flask and SQLite with source normalization, cross-
 | Seniority mismatches in the first 30, junior data profile | 11 | **2** |
 | CV-only routing update across 3,108 affected jobs | 46.6 s | **4.7 s** |
 
-The recommendation benchmark compared candidate rankers across 50,437 eligible shared postings and 6 profiles, using pre-defined title-pattern relevance labels. Relevance labels were kept separate from ranking inputs. The routing benchmark measured a CV deactivation while a background sync was running, not a complete market refresh.
+The recommendation benchmark compared candidate rankers across 50,437 eligible shared postings and 6 profiles, using pre-defined title-pattern relevance labels. Relevance labels were kept separate from ranking inputs. The routing benchmark measures the CV assignment update triggered by CV deactivation during a background sync.
 
 ## Architecture
 
@@ -34,11 +34,11 @@ flowchart TD
 - **Personalization:** TF-IDF scores term overlap while local multilingual MiniLM embeddings compare semantic relevance across titles and descriptions. Relevance is scored independently for each CV; CV assignment requires sufficient matching evidence.
 - **Incremental processing:** embeddings are keyed by the canonical job ID and a hash of the underlying text, so unchanged postings reuse previously computed vectors.
 - **Efficiency:** the routing fast path updates the affected CV assignment without repeating unchanged role scoring and republishes only rows whose assignment changes.
-- **Deployment:** an invite-only release used Flask, SQLite, email-based authentication and an Oracle Cloud VM. The hybrid recommendation engine and its evaluation were subsequent local development.
+- **Deployment:** the initial release ran on an Oracle Cloud VM with Flask, SQLite and email-based authentication. The hybrid recommendation engine was developed and evaluated separately.
 
 ## Run the example
 
-This repository contains a portable subset of the original normalization, embedding cache and tested hybrid ranking components, with a self-contained synthetic job market and candidate profile. No personal CV, source credentials, live listing data, or cloud service is required.
+Run the job normalization, embedding cache and hybrid ranking workflow against a self-contained synthetic job market and candidate profile. The demo runs locally.
 
 Python 3.10+:
 
@@ -50,7 +50,7 @@ python -m jobos_demo.demo
 python -m unittest discover -s tests -v
 ```
 
-The offline demo uses deterministic fixture vectors, exercising the same lexical/semantic scoring, seniority adjustments, diversity pass, CV matching and cache logic without downloading a model. See [example output](examples/demo-output.txt).
+The offline demo uses deterministic fixture vectors to exercise lexical and semantic scoring, seniority adjustments, diversity, CV matching and cache reuse. See [example output](examples/demo-output.txt).
 
 To use the original [multilingual MiniLM model](https://huggingface.co/sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2) through FastEmbed/ONNX with the synthetic fixture:
 
