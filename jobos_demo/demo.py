@@ -44,14 +44,14 @@ def sample_profile():
         (
             EvalCV(
                 "data",
-                "Junior Data Analyst\nSQL Python analytics and data reporting with BI",
+                "Senior Analytics Engineer\nSQL Python dbt data warehouse pipelines analytics BI reporting\n5 years of experience",
             ),
             EvalCV(
                 "software",
-                "Junior Python Developer\nSoftware backend API testing and software development",
+                "Senior Python Developer\nPython backend API Flask software development testing\n5 years of experience",
             ),
         ),
-        "junior",
+        "senior",
     )
 
 
@@ -78,7 +78,9 @@ def main():
             f"Initial title vectors: {market.timings['title_vectors']['embedded']} embedded; cached refresh: {cached.timings['title_vectors']['reused']} reused"
         )
         ranked = rank_profile(sample_profile(), market, top=5, embed=embed)
-        print("\nTop recommendations for a fictional junior data/software candidate:")
+        print(
+            "\nTop recommendations for a fictional experienced data/software candidate (5+ years):"
+        )
         for rank, i in enumerate(ranked.order, 1):
             job = market.rows[i]
             cv, confidence = ranked.cv[i]

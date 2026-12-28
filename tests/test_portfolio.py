@@ -25,7 +25,7 @@ def rows():
 class NormalizationTests(unittest.TestCase):
     def test_tracking_variation_merges_observations(self):
         result = rows()
-        self.assertEqual(len(result), 40)
+        self.assertEqual(len(result), 46)
         self.assertEqual(result[0]["sources"], {"example_board", "example_aggregator"})
 
     def test_query_identity_preserved(self):
@@ -70,10 +70,10 @@ class RecommendationTests(unittest.TestCase):
                 )
 
             original, first = cached(data)
-            self.assertEqual(first["embedded"], 40)
+            self.assertEqual(first["embedded"], 46)
             same, second = cached(data)
             np.testing.assert_equal(original, same)
-            self.assertEqual(second["reused"], 40)
+            self.assertEqual(second["reused"], 46)
             data[0]["description"] += " additional SQL reporting"
             updated, third = cached(data)
             self.assertEqual(third["embedded"], 1)
@@ -81,12 +81,18 @@ class RecommendationTests(unittest.TestCase):
             cached(data[1:])
             cache_file = next(path.glob("*.npz"))
             with np.load(cache_file, allow_pickle=False) as contents:
-                self.assertEqual(len(contents["ids"]), 39)
+                self.assertEqual(len(contents["ids"]), 45)
 
     def test_stated_seniority_only(self):
         posting = {"display_seniority": "senior", "min_years_required": 6}
         self.assertGreater(level_penalty("junior", posting), 0)
         self.assertEqual(level_penalty("unspecified", posting), 0)
+        self.assertGreater(
+            level_penalty(
+                "senior", {"display_seniority": "entry", "min_years_required": 0}
+            ),
+            0,
+        )
 
     def test_ranking_on_fictional_data(self):
         with TemporaryDirectory() as tmp:
@@ -99,7 +105,7 @@ class RecommendationTests(unittest.TestCase):
             self.assertEqual(len(set(ranked.order)), 5)
             self.assertIn(
                 market.rows[ranked.order[0]]["job_id"],
-                {"fiction-01", "fiction-03", "fiction-06"},
+                {"fiction-41", "fiction-42", "fiction-43", "fiction-44"},
             )
             self.assertLessEqual(
                 max(
@@ -114,7 +120,7 @@ class RecommendationTests(unittest.TestCase):
             self.assertTrue(
                 all(
                     market.rows[i]["display_seniority"]
-                    in {"junior", "entry", "graduate"}
+                    in {"senior", "mid", "principal", "staff", "lead"}
                     for i in ranked.order
                 )
             )

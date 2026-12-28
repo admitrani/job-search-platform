@@ -1,9 +1,9 @@
-40 unique fictional postings | Local MiniLM
-Initial title vectors: 40 embedded; cached refresh: 40 reused
+46 unique fictional postings | Local MiniLM
+Initial title vectors: 46 embedded; cached refresh: 46 reused
 
-Top recommendations for a fictional junior data/software candidate:
-1. Junior Data Analyst — Example A | CV: data
-2. Junior Python Developer — Example C | CV: software
-3. Junior Backend Developer — Example E | CV: software
-4. Junior Software Developer — Example P | CV: software
-5. Entry Level BI Analyst — Example D | CV: not assigned (no confident CV)
+Top recommendations for a fictional experienced data/software candidate (5+ years):
+1. Senior Analytics Engineer — Example Q | CV: data
+2. Senior Python Developer — Example R | CV: software
+3. Backend Python Developer — Example V | CV: software
+4. Senior Data Engineer — Example A | CV: data
+5. Senior BI Engineer — Example S | CV: not assigned (no confident CV)

@@ -16,7 +16,7 @@
     "company": "Example B",
     "english_title": null,
     "description": "data warehouse SQL Python reporting",
-    "display_seniority": "graduate",
+    "display_seniority": "entry",
     "min_years_required": 0,
     "apply_url": "https://example.test/jobs/2?job_id=2",
     "source": "example_board"
@@ -126,7 +126,7 @@
     "company": "Example K",
     "english_title": null,
     "description": "software Python testing and API automation",
-    "display_seniority": "graduate",
+    "display_seniority": "entry",
     "min_years_required": 0,
     "apply_url": "https://example.test/jobs/12?job_id=12",
     "source": "example_board"
@@ -437,6 +437,72 @@
     "display_seniority": "mid",
     "min_years_required": 2,
     "apply_url": "https://example.test/jobs/40?job_id=40",
+    "source": "example_board"
+  },
+  {
+    "job_id": "fiction-41",
+    "title": "Senior Analytics Engineer",
+    "company": "Example Q",
+    "english_title": null,
+    "description": "SQL Python dbt data warehouse pipeline analytics reporting",
+    "display_seniority": "senior",
+    "min_years_required": 5,
+    "apply_url": "https://example.test/jobs/41?job_id=41",
+    "source": "example_board"
+  },
+  {
+    "job_id": "fiction-42",
+    "title": "Senior Python Developer",
+    "company": "Example R",
+    "english_title": null,
+    "description": "Python backend API software development testing",
+    "display_seniority": "senior",
+    "min_years_required": 5,
+    "apply_url": "https://example.test/jobs/42?job_id=42",
+    "source": "example_board"
+  },
+  {
+    "job_id": "fiction-43",
+    "title": "Senior BI Engineer",
+    "company": "Example S",
+    "english_title": null,
+    "description": "SQL analytics BI reporting data warehouse",
+    "display_seniority": "senior",
+    "min_years_required": 4,
+    "apply_url": "https://example.test/jobs/43?job_id=43",
+    "source": "example_board"
+  },
+  {
+    "job_id": "fiction-44",
+    "title": "Senior Backend Engineer",
+    "company": "Example T",
+    "english_title": null,
+    "description": "Python Flask API software development and testing",
+    "display_seniority": "senior",
+    "min_years_required": 5,
+    "apply_url": "https://example.test/jobs/44?job_id=44",
+    "source": "example_board"
+  },
+  {
+    "job_id": "fiction-45",
+    "title": "Data Engineer",
+    "company": "Example U",
+    "english_title": null,
+    "description": "Python SQL ETL data warehouse pipelines analytics",
+    "display_seniority": "mid",
+    "min_years_required": 4,
+    "apply_url": "https://example.test/jobs/45?job_id=45",
+    "source": "example_board"
+  },
+  {
+    "job_id": "fiction-46",
+    "title": "Backend Python Developer",
+    "company": "Example V",
+    "english_title": null,
+    "description": "Python backend API Flask software development",
+    "display_seniority": "mid",
+    "min_years_required": 4,
+    "apply_url": "https://example.test/jobs/46?job_id=46",
     "source": "example_board"
   },
   {

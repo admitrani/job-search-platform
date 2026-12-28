@@ -4,12 +4,16 @@ A personalized job-search platform that consolidates fragmented job listings int
 
 The platform combines Python, Flask and SQLite with source normalization, cross-source job identity, and separate personal workspaces. A subsequent recommendation engine combines keyword relevance and local multilingual embeddings to improve discovery beyond exact job-title filters.
 
+![For You interface rendered with synthetic listings and an experienced candidate profile](examples/for-you.png)
+
+*Original For You interface, rendered locally with synthetic recommendation results.*
+
 ## Measured results
 
 | Evaluation | Baseline | Improved |
 |---|---:|---:|
 | Relevant results in the first 500, software/data profile | 397 | **433** |
-| Seniority mismatches in the first 30, junior data profile | 11 | **2** |
+| Seniority mismatches in the first 30, level-specific profile | 11 | **2** |
 | CV-only routing update across 3,108 affected jobs | 46.6 s | **4.7 s** |
 
 The recommendation benchmark compared candidate rankers across 50,437 eligible shared postings and 6 profiles, using pre-defined title-pattern relevance labels. Relevance labels were kept separate from ranking inputs. The routing benchmark measures the CV assignment update triggered by CV deactivation during a background sync.
@@ -38,7 +42,7 @@ flowchart TD
 
 ## Run the example
 
-Run the job normalization, embedding cache and hybrid ranking workflow against a self-contained synthetic job market and candidate profile. The demo runs locally.
+Run the job normalization, embedding cache and hybrid ranking workflow against a self-contained synthetic job market and fictional experienced candidate profile. The demo runs locally.
 
 Python 3.10+:
 
